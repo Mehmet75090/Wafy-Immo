@@ -6,9 +6,9 @@ describe("Tarifs de la page Agent", () => {
     expect(AGENT_PRICING.trial.priceMad).toBe(0);
   });
 
-  it("limite l’essai à 30 jours ou 30 prospects et 5 biens", () => {
+  it("limite l’essai à 7 jours ou 30 prospects et 5 biens", () => {
     expect(AGENT_PRICING.trial).toMatchObject({
-      durationDays: 30,
+      durationDays: 7,
       prospectLimit: 30,
       propertyLimit: 5,
     });

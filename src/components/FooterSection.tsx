@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
 import metaTechProvider from "@/assets/meta-tech-provider.png.asset.json";
 import { SEO_PAGES } from "@/data/seoPages";
+import { AGENT_PRICING } from "@/data/agentPricing";
 
 const AGENT_ACCOUNT_URL = "https://admin.wafypro.ma/wafy-agent-immo";
 const hasPage = (slug: string) => SEO_PAGES.some((p) => p.slug === slug);
@@ -48,7 +49,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "À propos", to: "/crm-immobilier-maroc" },
       { label: "Tarifs", href: "/#pricing" },
       { label: "Demander une démo", action: "demo" },
-      { label: "Essai gratuit de 30 jours", href: AGENT_ACCOUNT_URL },
+      { label: `Essai gratuit de ${AGENT_PRICING.trial.durationDays} jours`, href: AGENT_ACCOUNT_URL },
       { label: "Contact", href: "mailto:hello@wafypro.ma" },
       { label: "Blog", to: "/blog" },
       { label: "Mentions légales", to: "/mentions-legales" },

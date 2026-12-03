@@ -160,6 +160,9 @@ const MetierPage = ({ metier }: MetierPageProps) => {
                 Activer gratuitement Wafy Immo
               </a>
             </Button>
+            <p className="mt-4 text-sm font-medium text-primary-foreground/85 md:text-base">
+              Profitez d’une période d’essai gratuite de {AGENT_PRICING.trial.durationDays} jours sans engagement !
+            </p>
           </motion.div>
         </div>
       </section>
@@ -411,6 +414,10 @@ Demandez à Wafy.</h3>
                 <p className="mt-5 text-base md:text-lg text-muted-foreground leading-relaxed">
                   Que vous soyez agent indépendant, agence immobilière ou promoteur, Wafy Immo s’adapte à votre activité et à votre croissance.
                 </p>
+                <p className="mt-5 flex items-center justify-center gap-2 text-base font-semibold text-primary md:text-lg">
+                  <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  Profitez d’une période d’essai gratuite de {AGENT_PRICING.trial.durationDays} jours sans engagement !
+                </p>
               </div>
 
               <div className="mt-10 grid gap-5 md:grid-cols-2 md:gap-6">
@@ -465,9 +472,6 @@ Demandez à Wafy.</h3>
                       </li>
                     ))}
                   </ul>
-                  <Button variant="outline" size="lg" className="mt-8 w-full" onClick={() => setFormOpen(true)}>
-                    Réserver une démo personnalisée
-                  </Button>
                 </article>
               </div>
 

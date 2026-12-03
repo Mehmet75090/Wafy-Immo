@@ -51,7 +51,7 @@ const SeoLandingPage = ({ page }: { page: SeoPage }) => {
   const ctas = (
     <div className="flex flex-col gap-3 sm:flex-row">
       <Button variant="hero" size="lg" asChild>
-        <a href={AGENT_ACCOUNT_URL}>Essayer gratuitement pendant 30 jours</a>
+        <a href={AGENT_ACCOUNT_URL}>Essayer gratuitement pendant {AGENT_PRICING.trial.durationDays} jours</a>
       </Button>
       <Button variant="outline" size="lg" onClick={() => setFormOpen(true)}>
         Demander une démo

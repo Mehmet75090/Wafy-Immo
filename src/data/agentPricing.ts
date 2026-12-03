@@ -1,7 +1,7 @@
 export const AGENT_PRICING = {
   trial: {
     priceMad: 0,
-    durationDays: 30,
+    durationDays: 7,
     prospectLimit: 30,
     propertyLimit: 5,
   },
