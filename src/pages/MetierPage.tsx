@@ -10,6 +10,7 @@ import {
   Download,
   FileCheck,
   Home,
+  LogIn,
   MessageCircle,
   Mic,
   PenLine,
@@ -155,11 +156,19 @@ const MetierPage = ({ metier }: MetierPageProps) => {
             <p className="font-semibold text-primary-foreground/80 mb-4">{page.name}</p>
             <h1 className="text-4xl md:text-6xl font-extrabold leading-tight text-primary-foreground mb-6">{page.headline}</h1>
             <p className="text-lg md:text-xl text-primary-foreground/90 leading-relaxed mb-8">{page.description}</p>
-            <Button variant="hero" size="lg" asChild>
-              <a href={AGENT_ACCOUNT_URL}>
-                Activer gratuitement Wafy Immo
-              </a>
-            </Button>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button variant="hero" size="lg" className="max-w-full px-4 sm:px-8" asChild>
+                <a href={AGENT_ACCOUNT_URL}>
+                  Activer gratuitement Wafy Immo
+                </a>
+              </Button>
+              <Button variant="hero-outline" size="lg" asChild>
+                <a href={AGENT_ACCOUNT_URL}>
+                  <LogIn aria-hidden="true" />
+                  Se connecter
+                </a>
+              </Button>
+            </div>
             <p className="mt-4 text-sm font-medium text-primary-foreground/85 md:text-base">
               Profitez d’une période d’essai gratuite de {AGENT_PRICING.trial.durationDays} jours sans engagement !
             </p>
