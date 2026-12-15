@@ -19,4 +19,9 @@ describe("Tarifs de la page Agent", () => {
     expect(AGENT_PRICING.subscription.monthlyProspectLimit).toBe(100);
   });
 
+  it("conserve 350 DH comme prix de référence et 250 DH comme prix promotionnel", () => {
+    expect(AGENT_PRICING.subscription.referencePriceMad).toBe(350);
+    expect(AGENT_PRICING.subscription.startingPriceMad).toBe(250);
+  });
+
 });

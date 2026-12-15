@@ -6,6 +6,7 @@ export const AGENT_PRICING = {
     propertyLimit: 5,
   },
   subscription: {
+    referencePriceMad: 350,
     startingPriceMad: 250,
     monthlyProspectLimit: 100,
   },

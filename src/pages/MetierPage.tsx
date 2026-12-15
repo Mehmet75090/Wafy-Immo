@@ -463,9 +463,13 @@ Demandez à Wafy.</h3>
                   <h3 className="text-lg font-bold">Poursuivez l’expérience</h3>
                   <p className="mt-5 text-sm text-muted-foreground">À partir de</p>
                   <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-3xl font-extrabold">{AGENT_PRICING.subscription.startingPriceMad} DH</span>
+                    <span className="sr-only">Prix de référence :</span>
+                    <del className="text-xl text-muted-foreground">{AGENT_PRICING.subscription.referencePriceMad} DH</del>
+                    <span className="sr-only">Prix promotionnel :</span>
+                    <span className="text-3xl font-extrabold text-primary">{AGENT_PRICING.subscription.startingPriceMad} DH</span>
                     <span className="text-sm text-muted-foreground">HT/mois</span>
                   </p>
+                  <span className="mt-3 self-start rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Promotion</span>
                   <p className="mt-5 text-sm sm:text-base">Un abonnement qui évolue avec votre activité.</p>
                   <ul className="mt-6 flex-1 space-y-4 border-t border-border pt-6 text-sm sm:text-base">
                     {[
