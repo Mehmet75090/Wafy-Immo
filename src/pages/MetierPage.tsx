@@ -162,7 +162,7 @@ const MetierPage = ({ metier }: MetierPageProps) => {
                   Activer gratuitement Wafy Immo
                 </a>
               </Button>
-              <Button variant="hero" size="lg" asChild>
+              <Button variant="outline" size="lg" className="border-2 border-primary bg-primary-foreground text-primary hover:bg-primary-foreground hover:text-primary font-semibold text-base" asChild>
                 <a href={AGENT_ACCOUNT_URL}>
                   <LogIn aria-hidden="true" />
                   Se connecter
