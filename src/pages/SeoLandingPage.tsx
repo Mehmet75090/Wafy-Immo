@@ -11,7 +11,7 @@ import { AGENT_PRICING } from "@/data/agentPricing";
 import { SITE_URL, usePageSeo } from "@/hooks/usePageSeo";
 import agentImage from "@/assets/hero-agent-immobilier.jpg";
 
-const AGENT_ACCOUNT_URL = "https://admin.wafypro.ma/wafy-agent-immo";
+import { AGENT_SIGNUP_URL as AGENT_ACCOUNT_URL } from "@/data/agentAccess";
 
 const SeoLandingPage = ({ page }: { page: SeoPage }) => {
   const [formOpen, setFormOpen] = useState(false);

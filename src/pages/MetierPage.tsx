@@ -35,7 +35,7 @@ import problemCentralImg from "@/assets/problem-central.jpg";
 import AgentFAQSection from "@/components/AgentFAQSection";
 import { AGENT_PRICING } from "@/data/agentPricing";
 
-const AGENT_ACCOUNT_URL = "https://admin.wafypro.ma/wafy-agent-immo";
+import { AGENT_SIGNUP_URL as AGENT_ACCOUNT_URL, AGENT_LOGIN_URL } from "@/data/agentAccess";
 
 const agentFeatures = [
   {
@@ -163,7 +163,7 @@ const MetierPage = ({ metier }: MetierPageProps) => {
                 </a>
               </Button>
               <Button variant="outline" size="lg" className="border-2 border-primary bg-primary-foreground text-primary hover:bg-primary-foreground hover:text-primary font-semibold text-base" asChild>
-                <a href={AGENT_ACCOUNT_URL}>
+                <a href={AGENT_LOGIN_URL}>
                   <LogIn aria-hidden="true" />
                   Se connecter
                 </a>

@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
+import { AGENT_SIGNUP_URL, AGENT_LOGIN_URL } from "@/data/agentAccess";
 
 const Header = () => {
   const { pathname } = useLocation();
@@ -61,11 +62,11 @@ const Header = () => {
           </div>
         </div>
         <div className="flex w-full items-center justify-center gap-2 text-sm font-semibold sm:w-auto sm:gap-3">
-          <a href="https://admin.wafypro.ma/wafy-agent-immo" className="whitespace-nowrap text-primary hover:underline">
+          <a href={AGENT_SIGNUP_URL} className="whitespace-nowrap text-primary hover:underline">
             Créer un compte
           </a>
           <span className="text-muted-foreground" aria-hidden="true">|</span>
-          <a href="https://admin.wafypro.ma/wafy-agent-immo" className="whitespace-nowrap text-foreground/80 hover:text-primary">
+          <a href={AGENT_LOGIN_URL} className="whitespace-nowrap text-foreground/80 hover:text-primary">
             Déjà client ?
           </a>
         </div>

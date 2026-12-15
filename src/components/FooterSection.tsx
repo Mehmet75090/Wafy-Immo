@@ -4,7 +4,7 @@ import metaTechProvider from "@/assets/meta-tech-provider.png.asset.json";
 import { SEO_PAGES } from "@/data/seoPages";
 import { AGENT_PRICING } from "@/data/agentPricing";
 
-const AGENT_ACCOUNT_URL = "https://admin.wafypro.ma/wafy-agent-immo";
+import { AGENT_SIGNUP_URL as AGENT_ACCOUNT_URL } from "@/data/agentAccess";
 const hasPage = (slug: string) => SEO_PAGES.some((p) => p.slug === slug);
 
 type FooterLink = { label: string; to?: string; href?: string; action?: "demo" };
