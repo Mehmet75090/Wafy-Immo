@@ -102,6 +102,8 @@
 
   <!-- Meta Pixel Code -->
   <script>
+  // Private pages (contract links, admin area) never load the pixel, so their address is not sent to Meta.
+  if (!/^\/(contrat|admin|reset-password)(\/|$)/.test(location.pathname)) {
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -112,6 +114,7 @@
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1855008175074407');
   fbq('track', 'PageView');
+  }
   </script>
   <!-- End Meta Pixel Code -->
 </head>

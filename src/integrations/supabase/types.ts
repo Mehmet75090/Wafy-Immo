@@ -14,16 +14,153 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      admin_emails: {
+        Row: {
+          created_at: string
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
+      contracts: {
+        Row: {
+          accepted_at: string | null
+          accepted_ip: string | null
+          accepted_name: string | null
+          activation_date: string | null
+          address: string
+          billing_contact: string
+          company_name: string
+          created_at: string
+          created_by: string | null
+          email: string
+          formula: string
+          ice: string
+          id: string
+          installments: number
+          legal_form: string
+          options: string[]
+          payment_method: string
+          plan: string
+          rc: string
+          representative_name: string
+          representative_role: string
+          status: string
+          token: string
+          updated_at: string
+          users_to_create: string
+          whatsapp: string
+          whatsapp_numbers: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_ip?: string | null
+          accepted_name?: string | null
+          activation_date?: string | null
+          address?: string
+          billing_contact?: string
+          company_name: string
+          created_at?: string
+          created_by?: string | null
+          email?: string
+          formula: string
+          ice?: string
+          id?: string
+          installments?: number
+          legal_form?: string
+          options?: string[]
+          payment_method?: string
+          plan: string
+          rc?: string
+          representative_name?: string
+          representative_role?: string
+          status?: string
+          token?: string
+          updated_at?: string
+          users_to_create?: string
+          whatsapp?: string
+          whatsapp_numbers?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_ip?: string | null
+          accepted_name?: string | null
+          activation_date?: string | null
+          address?: string
+          billing_contact?: string
+          company_name?: string
+          created_at?: string
+          created_by?: string | null
+          email?: string
+          formula?: string
+          ice?: string
+          id?: string
+          installments?: number
+          legal_form?: string
+          options?: string[]
+          payment_method?: string
+          plan?: string
+          rc?: string
+          representative_name?: string
+          representative_role?: string
+          status?: string
+          token?: string
+          updated_at?: string
+          users_to_create?: string
+          whatsapp?: string
+          whatsapp_numbers?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      accept_contract: {
+        Args: { _signer_name: string; _token: string }
+        Returns: Json
+      }
+      claim_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      get_contract_by_token: { Args: { _token: string }; Returns: Json }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +287,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

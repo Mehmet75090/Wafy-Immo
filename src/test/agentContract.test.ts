@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import { CONTRACT_OPTIONS, CONTRACT_PLANS, annualPriceMad, contractLink, contractSummary } from "@/data/agentContract";
+import { CONTRACT_ARTICLES, CONTRACT_CGU } from "@/data/agentContractText";
+
+describe("contrat d'abonnement Agent", () => {
+  it("reprend la grille Starter 250, Pro 450, Business 950 DH HT/mois", () => {
+    expect(CONTRACT_PLANS.map((p) => [p.name, p.monthlyMad])).toEqual([["Starter", 250], ["Pro", 450], ["Business", 950]]);
+  });
+
+  it("applique la remise annuelle de 20 % : 2 400, 4 320 et 9 120 DH HT", () => {
+    expect(CONTRACT_PLANS.map(annualPriceMad)).toEqual([2400, 4320, 9120]);
+  });
+
+  it("offre l'activation de l'agent vocal avec Business et la facture 800 DH sinon", () => {
+    const base = { formula: "mensuelle", installments: 1, options: ["voice_activation", "voice_300"] };
+    expect(contractSummary({ ...base, plan: "business" }).optionsMad).toBe(660);
+    expect(contractSummary({ ...base, plan: "pro" }).optionsMad).toBe(800 + 660);
+  });
+
+  it("limite le paiement échelonné à 3 échéances et à la formule annuelle", () => {
+    expect(contractSummary({ plan: "pro", formula: "annuelle", installments: 5, options: [] })).toMatchObject({ installments: 3, installmentMad: 1440, period: "an" });
+    expect(contractSummary({ plan: "pro", formula: "mensuelle", installments: 3, options: [] })).toMatchObject({ installments: 1, subscriptionMad: 450, period: "mois" });
+  });
+
+  it("contient les 10 articles, les 11 sections des CGU et les 6 options", () => {
+    expect(CONTRACT_ARTICLES).toHaveLength(10);
+    expect(CONTRACT_CGU).toHaveLength(11);
+    expect(CONTRACT_OPTIONS).toHaveLength(6);
+  });
+
+  it("génère un lien vers le site public, jamais vers l'aperçu", () => {
+    const token = "a".repeat(64);
+    expect(contractLink(token, "https://id-preview--x.lovable.app")).toBe(`https://immo.wafypro.ma/contrat/${token}`);
+    expect(contractLink(token, "https://wafyimmo.lovable.app")).toBe(`https://wafyimmo.lovable.app/contrat/${token}`);
+  });
+});
