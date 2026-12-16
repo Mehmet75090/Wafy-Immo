@@ -62,16 +62,18 @@ const Header = () => {
               );
             })}
           </div>
-          <LanguageSelector />
         </div>
-        <div className="flex w-full shrink-0 items-center justify-center gap-2 text-sm font-semibold lg:w-auto sm:gap-2.5">
-          <a href={AGENT_SIGNUP_URL} className="whitespace-nowrap text-primary hover:underline">
-            {t("createAccount")}
-          </a>
-          <span className="text-muted-foreground" aria-hidden="true">|</span>
-          <a href={AGENT_LOGIN_URL} className="whitespace-nowrap text-foreground/80 hover:text-primary">
-            {t("existingClient")}
-          </a>
+        <div className="flex w-full shrink-0 items-center justify-center gap-3 lg:w-auto sm:gap-4">
+          <div className="flex items-center gap-2 text-sm font-semibold sm:gap-2.5">
+            <a href={AGENT_SIGNUP_URL} className="whitespace-nowrap text-primary hover:underline">
+              {t("createAccount")}
+            </a>
+            <span className="text-muted-foreground" aria-hidden="true">|</span>
+            <a href={AGENT_LOGIN_URL} className="whitespace-nowrap text-foreground/80 hover:text-primary">
+              {t("existingClient")}
+            </a>
+          </div>
+          <LanguageSelector />
         </div>
       </nav>
     </header>
