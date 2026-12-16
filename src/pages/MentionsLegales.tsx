@@ -20,9 +20,9 @@ const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
 
 const MentionsLegales = () => {
   useEffect(() => {
-    const title = "Mentions légales — Wafy Immo (BIRDEV, Casablanca)";
+    const title = "Mentions légales — Wafy Immo (MYCELIACORE, Casablanca)";
     const desc =
-      "Mentions légales du site Wafy Immo : éditeur BIRDEV (RC 486725, ICE 002673969000034), siège à Casablanca, hébergeur Nindohost.";
+      "Mentions légales du site Wafy Immo : éditeur MYCELIACORE (RC 659623, ICE 003629582000095), siège à Casablanca, hébergeur Nindohost.";
     const url = `${window.location.origin}/mentions-legales`;
     document.title = title;
 
@@ -58,19 +58,18 @@ const MentionsLegales = () => {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       name: "Wafy Immo",
-      legalName: "BIRDEV SARL AU",
+      legalName: "MYCELIACORE SARL AU",
       url: `${window.location.origin}/`,
-      telephone: "+212708231845",
       email: "hello@wafypro.ma",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "67 Rue Aziz Bellal, 2ème Étage, Bureau N°3, Maarif",
+        streetAddress: "Technopark Casablanca, B312 Route de Nouaceur",
         addressLocality: "Casablanca",
         addressCountry: "MA",
       },
       identifier: [
-        { "@type": "PropertyValue", name: "RC", value: "486725" },
-        { "@type": "PropertyValue", name: "ICE", value: "002673969000034" },
+        { "@type": "PropertyValue", name: "RC", value: "659623" },
+        { "@type": "PropertyValue", name: "ICE", value: "003629582000095" },
       ],
     });
     document.head.appendChild(script);
@@ -107,20 +106,13 @@ const MentionsLegales = () => {
 
           <Section title="Éditeur du site">
             <dl>
-              <Row label="Raison sociale" value="BIRDEV" />
+              <Row label="Raison sociale" value="MYCELIACORE" />
               <Row label="Marque" value="Wafy Immo" />
               <Row label="Forme juridique" value="SARL à Associé Unique (SARL AU)" />
-              <Row label="Capital social" value="10 000 MAD" />
-              <Row label="Numéro RC" value="486725 — Tribunal de Commerce de Casablanca" />
-              <Row label="ICE" value="002673969000034" />
-              <Row
-                label="Téléphone"
-                value={
-                  <a href="tel:+212708231845" className="hover:text-primary transition-colors">
-                    +212 708 231 845
-                  </a>
-                }
-              />
+              <Row label="Capital social" value="100 000 MAD" />
+              <Row label="Numéro RC" value="659623 — Tribunal de Commerce de Casablanca" />
+              <Row label="ICE" value="003629582000095" />
+              <Row label="Représentée par" value="M. Mohammed Ait Addi, gérant" />
               <Row
                 label="Email"
                 value={
@@ -133,9 +125,9 @@ const MentionsLegales = () => {
                 label="Siège social"
                 value={
                   <address className="not-italic">
-                    67 Rue Aziz Bellal<br />
-                    2ème Étage, Bureau N°3<br />
-                    Maarif, Casablanca<br />
+                    Technopark Casablanca<br />
+                    B312 Route de Nouaceur<br />
+                    Casablanca<br />
                     Maroc
                   </address>
                 }
@@ -150,7 +142,6 @@ const MentionsLegales = () => {
               <address className="not-italic">
                 66, Avenue Mohamed V, 4ème étage, N° 25<br />
                 Tanger, Maroc<br />
-                Tél : 0802 08 08 08<br />
                 Email :{" "}
                 <a href="mailto:support@nindohost.ma" className="hover:text-primary transition-colors">
                   support@nindohost.ma
@@ -162,16 +153,16 @@ const MentionsLegales = () => {
           <Section title="Propriété intellectuelle">
             <p>
               L'ensemble du contenu de ce site (textes, images, logos, graphismes, icônes, etc.) est la
-              propriété exclusive de BIRDEV ou de ses partenaires et est protégé par les lois marocaines
+              propriété exclusive de MYCELIACORE ou de ses partenaires et est protégé par les lois marocaines
               et internationales relatives à la propriété intellectuelle.
             </p>
             <p>
               Toute reproduction, représentation, modification, publication, adaptation de tout ou partie
               des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf
-              autorisation écrite préalable de BIRDEV.
+              autorisation écrite préalable de MYCELIACORE.
             </p>
             <p>
-              La marque Wafy Immo et son logo sont des marques déposées de BIRDEV. Toute utilisation non
+              La marque Wafy Immo et son logo sont des marques déposées de MYCELIACORE. Toute utilisation non
               autorisée de ces marques est strictement interdite.
             </p>
           </Section>
@@ -195,12 +186,12 @@ const MentionsLegales = () => {
 
           <Section title="Limitation de responsabilité">
             <p>
-              BIRDEV s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur ce
-              site. Toutefois, BIRDEV ne peut garantir l'exactitude, la précision ou l'exhaustivité des
+              MYCELIACORE s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur ce
+              site. Toutefois, MYCELIACORE ne peut garantir l'exactitude, la précision ou l'exhaustivité des
               informations mises à disposition sur ce site.
             </p>
             <p>
-              En conséquence, BIRDEV décline toute responsabilité pour toute imprécision, inexactitude ou
+              En conséquence, MYCELIACORE décline toute responsabilité pour toute imprécision, inexactitude ou
               omission portant sur des informations disponibles sur ce site.
             </p>
           </Section>
