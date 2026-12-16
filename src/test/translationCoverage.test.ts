@@ -1,12 +1,8 @@
 import { describe, expect, it } from "vitest";
 import en from "@/data/translations/en.json";
-import ar from "@/data/translations/ar.json";
-import es from "@/data/translations/es.json";
-import nl from "@/data/translations/nl.json";
-import itDictionary from "@/data/translations/it.json";
 
 describe("Couverture des langues du site", () => {
-  const dictionaries = { en, ar, es, nl, it: itDictionary };
+  const dictionaries = { en };
   const sourceKeys = Object.keys(en).sort();
 
   for (const [language, dictionary] of Object.entries(dictionaries)) {

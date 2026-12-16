@@ -5,10 +5,6 @@ type TranslationDictionary = Record<string, string>;
 
 const dictionaryLoaders: Record<Exclude<LanguageCode, "fr">, () => Promise<{ default: TranslationDictionary }>> = {
   en: () => import("@/data/translations/en.json"),
-  ar: () => import("@/data/translations/ar.json"),
-  es: () => import("@/data/translations/es.json"),
-  nl: () => import("@/data/translations/nl.json"),
-  it: () => import("@/data/translations/it.json"),
 };
 
 const TRANSLATABLE_ATTRIBUTES = ["alt", "title", "placeholder", "aria-label", "content"] as const;

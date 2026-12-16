@@ -22,13 +22,13 @@ describe("Choix de la langue", () => {
     document.documentElement.dir = "ltr";
   });
 
-  it("propose les six langues de la maquette", () => {
+  it("propose uniquement le français et l’anglais", () => {
     renderHeader();
     openLanguageMenu();
 
-    expect(screen.getAllByRole("menuitemradio")).toHaveLength(6);
+    expect(screen.getAllByRole("menuitemradio")).toHaveLength(2);
     expect(LANGUAGES.map(({ nativeName }) => nativeName)).toEqual([
-      "Français", "English", "العربية", "Español", "Nederlands", "Italiano",
+      "Français", "English",
     ]);
   });
 
@@ -50,13 +50,12 @@ describe("Choix de la langue", () => {
     expect(document.documentElement.lang).toBe("en-GB");
   });
 
-  it("affiche l’arabe de droite à gauche", () => {
+  it.each(["ar", "es", "nl", "it"])("revient au français si la langue annulée %s était enregistrée", (language) => {
+    window.localStorage.setItem("wafy-language", language);
+    document.documentElement.dir = "rtl";
     renderHeader();
-    openLanguageMenu();
-    fireEvent.click(screen.getByRole("menuitemradio", { name: "العربية" }));
-
-    expect(document.documentElement.dir).toBe("rtl");
-    expect(document.documentElement.lang).toBe("ar-MA");
-    expect(screen.getByRole("link", { name: "إنشاء حساب" })).toBeInTheDocument();
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(document.documentElement.lang).toBe("fr-FR");
+    expect(screen.getByRole("link", { name: "Créer un compte" })).toBeInTheDocument();
   });
 });
