@@ -18,12 +18,12 @@ const Header = () => {
 
   return (
     <header data-no-translate className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
-      <nav className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 px-3 sm:px-6 md:px-8 py-3 sm:py-4">
+      <nav className="max-w-screen-2xl mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-4 px-3 sm:px-6 md:px-8 py-3 sm:py-4">
         <Link to="/" className="flex flex-col items-center shrink-0">
           <img src={logo} alt="Wafy Immo" className="h-8 sm:h-10 md:h-11" />
           <span className="text-[9px] sm:text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase -mt-1">{profession}</span>
         </Link>
-        <div className="flex items-center gap-3 sm:gap-5 xl:gap-8">
+        <div className="flex items-center gap-2.5 sm:gap-4 xl:gap-5 2xl:gap-6">
           {[
             { label: t("dailyLife"), href: "#problem" },
             { label: t("howItWorks"), href: "#how-it-works" },
@@ -64,7 +64,7 @@ const Header = () => {
           </div>
           <LanguageSelector />
         </div>
-        <div className="flex w-full items-center justify-center gap-2 text-sm font-semibold sm:w-auto sm:gap-3">
+        <div className="flex w-full shrink-0 items-center justify-center gap-2 text-sm font-semibold lg:w-auto sm:gap-2.5">
           <a href={AGENT_SIGNUP_URL} className="whitespace-nowrap text-primary hover:underline">
             {t("createAccount")}
           </a>
