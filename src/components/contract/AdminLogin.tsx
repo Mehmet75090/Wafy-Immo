@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { Loader2 } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { Button } from "@/components/ui/button";
@@ -29,10 +28,10 @@ const AdminLogin = () => {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
-  const oauth = async (provider: "google" | "lovable") => {
+  const signInWithGoogle = async () => {
     setError("");
     sessionStorage.setItem(POST_LOGIN_PATH_KEY, "/admin/contrats");
-    const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin });
+    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (result.error) setError("La connexion n'a pas abouti. Réessayez.");
   };
 
@@ -75,14 +74,10 @@ const AdminLogin = () => {
               type="button"
               variant="outline"
               className="h-10 w-full gap-2.5 border-[#747775] bg-[#FFFFFF] px-3 text-sm font-medium text-[#1F1F1F] hover:bg-[#FFFFFF] hover:text-[#1F1F1F]"
-              onClick={() => oauth("google")}
+              onClick={signInWithGoogle}
             >
               <GoogleLogo />
               Continuer avec Google
-            </Button>
-            <Button type="button" variant="outline" className="h-10 w-full gap-2.5 text-sm font-medium" onClick={() => oauth("lovable")}>
-              <LovableMark className="h-[18px] w-[18px]" />
-              Continuer avec Lovable
             </Button>
             <p className="py-1 text-center text-xs text-muted-foreground">ou</p>
           </div>
