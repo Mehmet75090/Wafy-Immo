@@ -70,7 +70,8 @@ const planRows: { label: string; value: (p: (typeof CONTRACT_PLANS)[number]) => 
   { label: "Activation de l'agent IA vocal", value: (p) => (p.id === "business" ? "Offerte" : "800 DH HT") },
 ];
 
-const ContractDocument = ({ contract }: { contract: PublicContract }) => {
+/** `template` renders the empty model: no choice is ticked and the price summary is left out. */
+const ContractDocument = ({ contract, template = false }: { contract: PublicContract; template?: boolean }) => {
   const summary = contractSummary(contract);
   const annual = contract.formula === "annuelle";
   const accepted = contract.status === "accepte";
@@ -178,7 +179,7 @@ const ContractDocument = ({ contract }: { contract: PublicContract }) => {
       <ul className="mt-2 space-y-2 text-sm text-foreground/80">
         <li className="flex gap-2"><Box checked={annual} /><span>Annuelle : engagement de 12 mois, dont 3 mois fermes. Remise de 20 %. Redevance réglée en une fois ou, sur accord du Prestataire, en 3 paiements au maximum.</span></li>
         <li className="flex gap-2 pl-6"><Box checked={annual && summary.installments > 1} /><span>Paiement échelonné demandé – nombre d'échéances (3 maximum) : {annual && summary.installments > 1 ? summary.installments : "—"}</span></li>
-        <li className="flex gap-2"><Box checked={!annual} /><span>Mensuelle : sans engagement ni remise. Redevance réglée en début de chaque mois. Résiliable à tout moment, sans préavis ; tout mois commencé reste dû.</span></li>
+        <li className="flex gap-2"><Box checked={contract.formula === "mensuelle"} /><span>Mensuelle : sans engagement ni remise. Redevance réglée en début de chaque mois. Résiliable à tout moment, sans préavis ; tout mois commencé reste dû.</span></li>
       </ul>
 
       <h3 className="mt-6 text-lg font-semibold">3. Options</h3>
@@ -228,6 +229,7 @@ const ContractDocument = ({ contract }: { contract: PublicContract }) => {
         <li>Utilisateurs à créer (nom, email) : {val(contract.users_to_create)}</li>
       </ul>
 
+      {!template && (
       <div className="mt-6 rounded-xl border border-primary/40 bg-primary/5 p-4 text-sm" data-testid="contract-summary">
         <p className="font-semibold text-foreground">Récapitulatif de votre souscription (HT)</p>
         <ul className="mt-2 space-y-1 text-foreground/80">
@@ -242,6 +244,7 @@ const ContractDocument = ({ contract }: { contract: PublicContract }) => {
           {summary.options.length > 0 && <li>Total des options, réglé une fois : <strong>{formatMad(summary.optionsMad)} HT</strong></li>}
         </ul>
       </div>
+      )}
     </article>
   );
 };

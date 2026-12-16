@@ -106,3 +106,47 @@ const PUBLIC_SITE = "https://immo.wafypro.ma";
 /** Secret link sent to the client; always points at the public site, never at the editor preview. */
 export const contractLink = (token: string, origin = window.location.origin) =>
   `${PREVIEW_HOST.test(origin) ? PUBLIC_SITE : origin}/contrat/${token}`;
+
+/** Empty contract shown to the team as the model of what a client will receive. */
+export const BLANK_CONTRACT: PublicContract = {
+  token: "",
+  status: "en_attente",
+  company_name: "",
+  legal_form: "",
+  address: "",
+  rc: "",
+  ice: "",
+  representative_name: "",
+  representative_role: "",
+  email: "",
+  whatsapp: "",
+  plan: "",
+  formula: "",
+  installments: 1,
+  options: [],
+  payment_method: "",
+  activation_date: null,
+  whatsapp_numbers: "",
+  billing_contact: "",
+  users_to_create: "",
+  accepted_at: null,
+  accepted_name: null,
+  created_at: "",
+  updated_at: "",
+};
+
+/** Digits WhatsApp expects: international format without "+", Moroccan local numbers (06…) get 212. */
+export const whatsappDigits = (phone: string) => {
+  const digits = phone.replace(/\D/g, "").replace(/^00/, "");
+  return digits.startsWith("0") ? `212${digits.slice(1)}` : digits;
+};
+
+export const contractWhatsappMessage = (c: Pick<ContractRow, "company_name" | "representative_name">, link: string) =>
+  `Bonjour${c.representative_name.trim() ? ` ${c.representative_name.trim()}` : ""}, voici le contrat d'abonnement Wafy Immo préparé pour ${c.company_name.trim() || "votre agence"}. ` +
+  `Vous pouvez le lire et l'accepter en ligne via ce lien confidentiel : ${link}`;
+
+/** Opens WhatsApp on the client's number (or the contact picker when none is saved) with the secret link prefilled. */
+export const contractWhatsappUrl = (
+  c: Pick<ContractRow, "company_name" | "representative_name" | "whatsapp" | "token">,
+  origin = window.location.origin,
+) => `https://wa.me/${whatsappDigits(c.whatsapp)}?text=${encodeURIComponent(contractWhatsappMessage(c, contractLink(c.token, origin)))}`;

@@ -34,3 +34,28 @@ describe("contrat d'abonnement Agent", () => {
     expect(contractLink(token, "https://wafyimmo.lovable.app")).toBe(`https://wafyimmo.lovable.app/contrat/${token}`);
   });
 });
+
+describe("envoi du contrat par WhatsApp", () => {
+  it("convertit un numéro marocain local ou international au format WhatsApp", async () => {
+    const { whatsappDigits } = await import("@/data/agentContract");
+    expect(whatsappDigits("06 12 34 56 78")).toBe("212612345678");
+    expect(whatsappDigits("+212 612-345678")).toBe("212612345678");
+    expect(whatsappDigits("00212612345678")).toBe("212612345678");
+    expect(whatsappDigits("")).toBe("");
+  });
+
+  it("prépare un message contenant le lien secret public du client", async () => {
+    const { contractWhatsappUrl } = await import("@/data/agentContract");
+    const url = new URL(
+      contractWhatsappUrl(
+        { company_name: "Agence Atlas", representative_name: "Sara", whatsapp: "0612345678", token: "abc" },
+        "http://localhost:8080",
+      ),
+    );
+    expect(url.origin + url.pathname).toBe("https://wa.me/212612345678");
+    const text = url.searchParams.get("text");
+    expect(text).toContain("Bonjour Sara");
+    expect(text).toContain("Agence Atlas");
+    expect(text).toContain("https://immo.wafypro.ma/contrat/abc");
+  });
+});

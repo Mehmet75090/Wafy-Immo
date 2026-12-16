@@ -1,13 +1,24 @@
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Copy, ExternalLink, Loader2, LogOut, Pencil, Plus, Trash2 } from "lucide-react";
+import { Copy, ExternalLink, FileText, Loader2, LogOut, MessageCircle, Pencil, Plus, Trash2 } from "lucide-react";
 import logo from "@/assets/logo.png";
 import AdminLogin from "@/components/contract/AdminLogin";
+import ContractDocument from "@/components/contract/ContractDocument";
 import ContractForm, { EMPTY_CONTRACT, type ContractInput } from "@/components/contract/ContractForm";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { contractLink, contractSummary, formatDateFr, formatMad, getPlan, type ContractRow } from "@/data/agentContract";
+import {
+  BLANK_CONTRACT,
+  contractLink,
+  contractSummary,
+  contractWhatsappMessage,
+  contractWhatsappUrl,
+  formatDateFr,
+  formatMad,
+  getPlan,
+  type ContractRow,
+} from "@/data/agentContract";
 import { usePrivatePage } from "@/hooks/usePrivatePage";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,6 +30,7 @@ const AdminContracts = () => {
   const queryClient = useQueryClient();
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [editing, setEditing] = useState<ContractRow | "new" | null>(null);
+  const [showTemplate, setShowTemplate] = useState(false);
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
@@ -129,9 +141,12 @@ const AdminContracts = () => {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h1 className="text-2xl font-bold text-foreground">Contrats d'abonnement</h1>
-                <p className="mt-1 text-sm text-muted-foreground">Préparez un contrat, copiez son lien secret et envoyez-le au client.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Préparez un contrat, puis envoyez son lien secret au client par WhatsApp.</p>
               </div>
-              <Button onClick={() => { save.reset(); setEditing("new"); }}><Plus className="h-4 w-4" />Nouveau contrat</Button>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outline" onClick={() => setShowTemplate(true)}><FileText className="h-4 w-4" />Voir le modèle du contrat</Button>
+                <Button onClick={() => { save.reset(); setEditing("new"); }}><Plus className="h-4 w-4" />Nouveau contrat</Button>
+              </div>
             </div>
 
             {contracts.isLoading ? (
@@ -159,6 +174,11 @@ const AdminContracts = () => {
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-2">
+                        {!accepted && (
+                          <Button size="sm" asChild>
+                            <a href={contractWhatsappUrl(c)} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" />Envoyer par WhatsApp</a>
+                          </Button>
+                        )}
                         <Button variant="outline" size="sm" onClick={() => copy(c.token)}><Copy className="h-4 w-4" />Copier le lien</Button>
                         <Button variant="outline" size="sm" asChild>
                           <a href={`/contrat/${c.token}`} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4" />Ouvrir</a>
@@ -188,6 +208,42 @@ const AdminContracts = () => {
           </>
         )}
       </main>
+
+      <Dialog open={showTemplate} onOpenChange={setShowTemplate}>
+        <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Modèle du contrat</DialogTitle>
+            <DialogDescription>
+              Voici le contrat tel que le client le recevra, avant remplissage. Les tirets « — » et les cases vides sont complétés avec les
+              informations saisies dans « Nouveau contrat ».
+            </DialogDescription>
+          </DialogHeader>
+          <ol className="grid gap-3 text-sm sm:grid-cols-3">
+            {[
+              ["Vous préparez", "Avec « Nouveau contrat », vous saisissez le client, l'abonnement, la formule et les options."],
+              ["Vous envoyez", "« Envoyer par WhatsApp » ouvre la conversation du client avec le lien secret déjà écrit."],
+              ["Le client accepte", "Il lit le contrat rempli, saisit son nom et l'accepte en ligne. Le statut passe à « Accepté »."],
+            ].map(([title, text], i) => (
+              <li key={title} className="rounded-xl border border-border bg-muted/40 p-3">
+                <p className="font-semibold text-foreground">{i + 1}. {title}</p>
+                <p className="mt-1 text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="rounded-xl border border-border p-3 text-sm">
+            <p className="font-semibold text-foreground">Message WhatsApp envoyé au client</p>
+            <p className="mt-1 text-muted-foreground" data-testid="whatsapp-template">
+              {contractWhatsappMessage(
+                { company_name: "[raison sociale du client]", representative_name: "[nom du représentant]" },
+                contractLink("…"),
+              )}
+            </p>
+          </div>
+          <div className="rounded-xl border border-dashed border-border p-4 sm:p-6" data-testid="contract-template">
+            <ContractDocument contract={BLANK_CONTRACT} template />
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={editing !== null} onOpenChange={(open) => !open && setEditing(null)}>
         <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
