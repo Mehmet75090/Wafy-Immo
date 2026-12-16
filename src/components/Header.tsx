@@ -2,19 +2,22 @@ import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
 import { AGENT_SIGNUP_URL, AGENT_LOGIN_URL } from "@/data/agentAccess";
+import LanguageSelector from "@/components/LanguageSelector";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Header = () => {
   const { pathname } = useLocation();
+  const { t } = useLanguage();
   const isPromoteur = pathname === "/promoteur-immobilier";
   const anchorPrefix = pathname === "/" || isPromoteur ? "" : "/";
-  const profession = isPromoteur ? "Promoteur immobilier" : "Agent immobilier";
+  const profession = isPromoteur ? t("promoteur") : t("agent");
   const professions = [
-    { label: "Agent immobilier", path: "/" },
-    { label: "Promoteur immobilier", path: "/promoteur-immobilier" },
+    { label: t("agent"), short: t("agentShort"), path: "/" },
+    { label: t("promoteur"), short: t("promoteurShort"), path: "/promoteur-immobilier" },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
+    <header data-no-translate className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
       <nav className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 px-3 sm:px-6 md:px-8 py-3 sm:py-4">
         <Link to="/" className="flex flex-col items-center shrink-0">
           <img src={logo} alt="Wafy Immo" className="h-8 sm:h-10 md:h-11" />
@@ -22,27 +25,26 @@ const Header = () => {
         </Link>
         <div className="flex items-center gap-3 sm:gap-5 xl:gap-8">
           {[
-            { label: "Votre quotidien", href: "#problem" },
-            { label: "Comment ça marche", href: "#how-it-works" },
-            { label: "Fonctionnalités", href: "#features" },
-            { label: "Tarifs", href: "#pricing" },
+            { label: t("dailyLife"), href: "#problem" },
+            { label: t("howItWorks"), href: "#how-it-works" },
+            { label: t("features"), href: "#features" },
+            { label: t("pricing"), href: "#pricing" },
           ].map(({ label, href }) => (
             <a
               key={href}
               href={`${anchorPrefix}${href}`}
               className={cn(
                 "text-sm font-medium text-foreground/70 hover:text-foreground transition-colors whitespace-nowrap",
-                label === "Comment ça marche" ? "hidden 2xl:inline-block" : "hidden xl:inline-block",
+                href === "#how-it-works" ? "hidden 2xl:inline-block" : "hidden xl:inline-block",
               )}
             >
               {label}
             </a>
           ))}
           <div className="hidden xl:block h-4 w-px bg-border" aria-hidden="true" />
-          <div className="flex items-center rounded-full border border-border bg-muted/60 p-0.5 sm:p-1" role="group" aria-label="Choisir votre profil">
-            {professions.map(({ label, path }) => {
+          <div className="flex items-center rounded-full border border-border bg-muted/60 p-0.5 sm:p-1" role="group" aria-label={t("chooseProfile")}>
+            {professions.map(({ label, short, path }) => {
               const active = profession === label;
-              const short = label === "Agent immobilier" ? "Agent" : "Promoteur";
               return (
                 <Link
                   key={path}
@@ -60,14 +62,15 @@ const Header = () => {
               );
             })}
           </div>
+          <LanguageSelector />
         </div>
         <div className="flex w-full items-center justify-center gap-2 text-sm font-semibold sm:w-auto sm:gap-3">
           <a href={AGENT_SIGNUP_URL} className="whitespace-nowrap text-primary hover:underline">
-            Créer un compte
+            {t("createAccount")}
           </a>
           <span className="text-muted-foreground" aria-hidden="true">|</span>
           <a href={AGENT_LOGIN_URL} className="whitespace-nowrap text-foreground/80 hover:text-primary">
-            Déjà client ?
+            {t("existingClient")}
           </a>
         </div>
       </nav>

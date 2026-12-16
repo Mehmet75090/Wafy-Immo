@@ -13,6 +13,8 @@ import SeoLandingPage from "./pages/SeoLandingPage.tsx";
 import { SEO_PAGES } from "./data/seoPages";
 import NotFound from "./pages/NotFound.tsx";
 import { CurrencyProvider } from "./contexts/CurrencyContext";
+import { LanguageProvider } from "./contexts/LanguageContext";
+import SiteTranslator from "./components/SiteTranslator";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +22,8 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <CurrencyProvider>
+        <LanguageProvider>
+        <SiteTranslator />
         <Toaster />
         <Sonner />
         <BrowserRouter>
@@ -38,6 +42,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
+        </LanguageProvider>
       </CurrencyProvider>
     </TooltipProvider>
   </QueryClientProvider>
