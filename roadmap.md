@@ -9,5 +9,5 @@
 - [x] Traduire tout le contenu du site en français et anglais.
 - [x] Vérifier les pages Agent et Promoteur, les pages SEO et le blog en français et anglais, sur téléphone et ordinateur.
 - [x] Annuler les autres langues et limiter le menu à Français / English ; revenir au français pour les anciens choix supprimés.
-- [ ] Contrat d’abonnement Agent en ligne : espace administrateur pour préparer le contrat, lien secret par client, acceptation en ligne.
-- [ ] Autoriser l’adresse e-mail de l’administrateur des contrats (en attente de l’adresse).
+- [x] Contrat d’abonnement Agent en ligne : espace administrateur pour préparer le contrat, lien secret par client, acceptation en ligne.
+- [x] Autoriser hello@wafypro.ma à préparer les contrats.
