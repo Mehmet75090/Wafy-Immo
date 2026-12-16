@@ -44,7 +44,9 @@ const SeoLandingPage = ({ page }: { page: SeoPage }) => {
     ],
   });
 
-  useEffect(() => window.scrollTo(0, 0), [page.slug]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page.slug]);
 
   const related = page.related.map((s) => SEO_PAGES.find((p) => p.slug === s)).filter(Boolean) as SeoPage[];
 
