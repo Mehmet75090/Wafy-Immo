@@ -46,7 +46,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Wafy Immo",
     links: [
-      { label: "À propos", to: "/crm-immobilier-maroc" },
+      { label: "À propos", to: "/a-propos" },
       { label: "Tarifs", href: "/#pricing" },
       { label: "Demander une démo", action: "demo" },
       { label: `Essai gratuit de ${AGENT_PRICING.trial.durationDays} jours`, href: AGENT_ACCOUNT_URL },

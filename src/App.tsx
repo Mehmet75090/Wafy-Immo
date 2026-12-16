@@ -7,6 +7,7 @@ import Index from "./pages/Index.tsx";
 import MetierPage from "./pages/MetierPage.tsx";
 import PackDecouverte from "./pages/PackDecouverte.tsx";
 import MentionsLegales from "./pages/MentionsLegales.tsx";
+import APropos from "./pages/APropos.tsx";
 import Blog from "./pages/Blog.tsx";
 import BlogPost from "./pages/BlogPost.tsx";
 import SeoLandingPage from "./pages/SeoLandingPage.tsx";
@@ -32,6 +33,7 @@ const App = () => (
             <Route path="/promoteur-immobilier" element={<Index />} />
             <Route path="/agent-immobilier" element={<Navigate to="/" replace />} />
             <Route path="/pack-decouverte" element={<PackDecouverte />} />
+            <Route path="/a-propos" element={<APropos />} />
             <Route path="/mentions-legales" element={<MentionsLegales />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
